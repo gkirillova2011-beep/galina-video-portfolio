@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Видеомонтаж для бизнеса, экспертов и педагогов. Рекламные и обучающие видео, Reels, Shorts и видеопрезентации.">
+<title>Студия видеомонтажа — Галина Кириллова</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F5ECDF;
+    --panel: #FCF7ED;
+    --ink: #70563F;
+    --body: #80674E;
+    --honey: #AD8657;
+    --rule: #AD865766;
+    --shadow: 0 2px 3px rgb(71 45 24 / 15%);
+    --floating-shadow: 6px 10px 20px rgba(80, 55, 35, 0.22);
+    --media-shadow: 0 1px 0 1px rgb(252 247 237 / 90%), var(--floating-shadow);
+    --plaque: clamp(140px, 34vw, 184px);
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--body); line-height: 1.37; word-spacing: -.025em; }
+  h1, h2, h3, .masthead { color: var(--ink); font-weight: 650; letter-spacing: -.035em; line-height: 1.05; text-shadow: var(--shadow); }
+  h1, h2, h3, p, figure { margin: 0; }
+  .page { position: relative; isolation: isolate; max-width: 1272px; margin: auto; padding: 20px clamp(16px, 4vw, 48px) 23px; }
+  .masthead { display: grid; place-items: center; width: min(100%, 326px); margin-inline: auto; text-align: center; font-size: clamp(.86rem, 2.6vw, 1rem); letter-spacing: .085em; }
+  .top, .closing { border-block: 1px solid var(--rule); padding: 12px 0; }
+  .top { margin-bottom: 20px; }
+  .spread { display: grid; grid-template-columns: var(--media) minmax(0, 1fr) var(--media); grid-template-areas: "intro intro lead" "side services services" "portrait about last"; gap: 20px clamp(14px, 3vw, 33px); align-items: start; --media: clamp(172px, 22vw, 220px); }
+  .intro { grid-area: intro; text-align: center; padding-top: clamp(8px, 2vw, 23px); }
+  h1 { font-size: clamp(2.05rem, 5vw, 3.85rem); }
+  h1 span { display: block; }
+  .intro p { max-width: 39ch; margin: 10px auto 0; font-size: .94rem; }
+  .button, .label {
+    display: inline-grid; place-items: center; width: var(--plaque); height: 44px;
+    border: 1px solid var(--honey); border-radius: 6px; background: var(--ink);
+    color: var(--panel); font: 700 .84rem/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: .035em; text-align: center; text-decoration: none;
+    text-shadow: none; box-shadow: inset 0 1px 0 rgb(252 247 237 / 38%), 0 1px 0 1px rgb(252 247 237 / 75%), var(--floating-shadow);
+  }
+  .intro .button { margin-top: 16px; }
+  .button:hover { background: #614832; }
+  :focus-visible { outline: 2px solid #503a25; outline-offset: 4px; }
+  .media { display: block; width: 100%; height: auto; object-fit: cover; border: 1px solid #AD865755; border-radius: 8px; background: var(--panel); box-shadow: var(--media-shadow); }
+  .work video { aspect-ratio: 9 / 16; }
+  figcaption { margin-top: 7px; text-align: center; font-size: .9rem; font-weight: 600; letter-spacing: -.01em; }
+  .lead { grid-area: lead; }
+  .side { grid-area: side; }
+  .last { grid-area: last; }
+  .services { grid-area: services; align-self: start; padding-top: 24px; text-align: center; }
+  .services ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 18px; padding: 0; margin: 13px 0 0; list-style: none; text-align: left; }
+  .services li { padding: 9px 0; border-top: 1px solid var(--rule); }
+  .services h3 { font-size: clamp(1.05rem, 2vw, 1.43rem); }
+  .services li p { margin-top: 5px; font-size: .93rem; }
+  .portrait { grid-area: portrait; margin-top: 24px; aspect-ratio: 1; object-position: center 24%; }
+  .about { grid-area: about; margin-top: 24px; width: var(--plaque); max-width: 100%; }
+  .about p { margin-top: 8px; font-size: 1rem; }
+  .closing { margin-top: 20px; text-align: center; }
+  .closing .button { margin-top: 10px; }
+  .shapes { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  .shapes > * { position: absolute; width: var(--size); height: auto; opacity: .17; animation: shape-glow var(--time) ease-in-out var(--delay) infinite; }
+  .shapes .themed { color: var(--ink); --low: .07; --peak: .18; }
+  @keyframes shape-glow {
+    0%, 100% { opacity: var(--low, .08); filter: drop-shadow(0 0 0 transparent); }
+    43% { opacity: var(--peak, .24); filter: drop-shadow(0 0 4px #AD865777); }
+  }
+  @media (prefers-reduced-motion: reduce) { .shapes > * { animation: none; } }
+  @media (max-width: 720px) {
+    .spread { --media: min(calc((100% - 14px) / 2), 200px); grid-template-columns: repeat(2, var(--media)); justify-content: space-between; grid-template-areas: "intro intro" "side lead" "services services" "portrait about" ". last"; gap: 17px 14px; }
+    .intro { padding: 0; }
+    .services { padding-top: 0; }
+    .services ul { gap: 0 12px; }
+    .about { justify-self: end; }
+    .portrait, .about { margin-top: 15px; }
+    .shapes .themed { display: none; }
+    .about .label { max-width: none; }
+    .top { margin-bottom: 15px; }
+  }
+  @media (max-width: 370px) {
+    .page { padding-inline: 12px; }
+    .spread { --media: min(calc((100% - 14px) / 2), 200px); }
+    h1 { font-size: clamp(1.76rem, 8.7vw, 2.12rem); }
+    figcaption { font-size: .83rem; }
+    .about p { font-size: .91rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="symbols" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="camera" viewBox="0 0 80 80">
+      <rect x="12" y="25" width="40" height="30" rx="5"/>
+      <path d="m52 34 15-8v28l-15-8M21 21h22M24 34h10"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 80 80">
+      <rect x="24" y="10" width="32" height="60" rx="6"/>
+      <path d="M34 17h12M37 63h6M36 32l12 7-12 7z"/>
+    </symbol>
+    <symbol id="clapper" viewBox="0 0 80 80">
+      <path d="m16 31 47-14 4 11-47 14zM25 28l8 8m7-12 8 8m6-12 8 8"/>
+      <path d="M19 42h48v20a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4zM20 51h46m-38 7h18"/>
+    </symbol>
+    <symbol id="editing" viewBox="0 0 80 80">
+      <rect x="10" y="21" width="60" height="39" rx="5"/>
+      <path d="M17 32h13m4 0h13m4 0h12M17 46h18m4 0h14m4 0h6M46 18v45"/>
+    </symbol>
+  </svg>
+  <div class="shapes" aria-hidden="true"></div>
+  <header class="top"><p class="masthead">СТУДИЯ ВИДЕОМОНТАЖА</p></header>
+  <main class="spread">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title"><span>Творчество в кадре.</span> <span>Возможности ИИ.</span></h1>
+      <a class="button" href="https://t.me/galina_kirillova_help_bot" target="_blank" rel="noopener noreferrer">ОБСУДИТЬ ПРОЕКТ</a>
+      <p>Рекламные, экспертные и обучающие видео. Индивидуальный подход к каждому проекту</p>
+    </section>
+    <figure class="work lead">
+      <video class="media" controls playsinline preload="metadata" poster="assets/work-2.jpg" src="assets/work-2.mp4" aria-labelledby="work-two"></video>
+      <figcaption id="work-two">Ваш сайт не читают</figcaption>
+    </figure>
+    <section class="services" aria-labelledby="services-title">
+      <h2 class="label" id="services-title">МОИ УСЛУГИ</h2>
+      <ul>
+        <li><h3>Видео для бизнеса</h3><p>Ролики о продукте или услуге для малого бизнеса и салонов красоты.</p></li>
+        <li><h3>Reels и Shorts</h3><p>Короткие вертикальные видео для соцсетей.</p></li>
+        <li><h3>Обучающие ролики</h3><p>Видео с объяснениями и примерами для курсов и уроков.</p></li>
+        <li><h3>Видеопрезентации</h3><p>Видео о проекте, программе или вашей работе.</p></li>
+      </ul>
+    </section>
+    <figure class="work side">
+      <video class="media" controls playsinline preload="metadata" poster="assets/work-1.jpg" src="assets/work-1.mp4" aria-labelledby="work-one"></video>
+      <figcaption id="work-one">Одна тема — неделя постов</figcaption>
+    </figure>
+    <figure class="work last">
+      <video class="media" controls playsinline preload="metadata" poster="assets/work-3.jpg" src="assets/work-3.mp4" aria-labelledby="work-three"></video>
+      <figcaption id="work-three">Пост, который дочитывают</figcaption>
+    </figure>
+    <img class="media portrait" src="assets/portrait.png" alt="Галина Кириллова" width="162" height="162">
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">ОБО МНЕ</h2>
+      <p>45 лет учила детей. Теперь учусь сама. Создаю видео, познаю новое.</p>
+    </section>
+  </main>
+  <footer class="closing">
+    <h2 class="masthead">ВИДЕОПРОЕКТ ДЛЯ ВАС</h2>
+    <a class="button" href="https://t.me/galina_kirillova_help_bot" target="_blank" rel="noopener noreferrer">НАПИСАТЬ</a>
+  </footer>
+</div>
+<script>
+  const page = document.querySelector('.page');
+  const shapes = document.querySelector('.shapes');
+  const motifs = ['p0', 'sh0', 'p1', 'q0', 'p2', 'shine', 'p3', 'sh1', 'q1', 'p5', 'q2'];
+  const foreground = page.querySelectorAll('header, footer, .intro > *, .services h2, .services li, figure, .portrait, .about');
+  const shapeObserver = new ResizeObserver(() => {
+    const bounds = page.getBoundingClientRect();
+    const occupied = Array.from(foreground, element => element.getBoundingClientRect());
+    const step = bounds.width < 721 ? 72 : 83;
+    const columns = Math.max(1, Math.floor(bounds.width / step));
+    const rows = Math.max(1, Math.floor(bounds.height / step));
+    const spacingX = bounds.width / columns;
+    const spacingY = bounds.height / rows;
+    const fragments = document.createDocumentFragment();
+    const decor = [
+      ['camera', .09, .25, 84], ['phone', .78, .30, 79],
+      ['clapper', .89, .56, 88], ['editing', .11, .87, 88],
+      ['phone', .65, .82, 72]
+    ];
+    if (bounds.width > 720) {
+      for (const [motif, atX, atY, size] of decor) {
+        const x = atX * bounds.width;
+        const y = atY * bounds.height;
+        const padding = size / 2 + 11;
+        if (occupied.some(rect => bounds.left + x + padding > rect.left &&
+          bounds.left + x - padding < rect.right && bounds.top + y + padding > rect.top &&
+          bounds.top + y - padding < rect.bottom)) continue;
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('class', 'themed');
+        icon.setAttribute('viewBox', '0 0 80 80');
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', 'currentColor');
+        icon.setAttribute('stroke-width', '1.6');
+        icon.setAttribute('stroke-linecap', 'round');
+        icon.setAttribute('stroke-linejoin', 'round');
+        icon.style.left = (x - size / 2) + 'px';
+        icon.style.top = (y - size / 2) + 'px';
+        icon.style.setProperty('--size', size + 'px');
+        icon.style.setProperty('--time', (14 + Math.round(atX * 9)) + 's');
+        icon.style.setProperty('--delay', (-2 - Math.round(atY * 12)) + 's');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#' + motif);
+        icon.append(use);
+        fragments.append(icon);
+        occupied.push({left:bounds.left+x-padding,right:bounds.left+x+padding,
+          top:bounds.top+y-padding,bottom:bounds.top+y+padding});
+      }
+    }
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        const index = row * columns + column;
+        const size = 17 + (index * 7 % 11);
+        const x = (column + .5) * spacingX + (index * 13 % 23) - 11;
+        const y = (row + .5) * spacingY + (index * 17 % 27) - 13;
+        const left = bounds.left + x;
+        const top = bounds.top + y;
+        const clearance = size / 2 + 6;
+        const overlaps = occupied.some(rect => left + clearance > rect.left &&
+          left - clearance < rect.right && top + clearance > rect.top && top - clearance < rect.bottom);
+        if (overlaps) continue;
+        const img = new Image();
+        img.alt = '';
+        img.src = 'assets/' + motifs[(index * 7) % motifs.length] + '.png';
+        img.style.left = (x - size / 2) + 'px';
+        img.style.top = (y - size / 2) + 'px';
+        img.style.setProperty('--size', size + 'px');
+        img.style.setProperty('--time', (13 + index % 9) + 's');
+        img.style.setProperty('--delay', (-1 - index * 11 % 19) + 's');
+        fragments.append(img);
+      }
+    }
+    shapes.replaceChildren(fragments);
+  });
+  shapeObserver.observe(page);
+  const videos = document.querySelectorAll('video');
+  for (const video of videos) {
+    video.addEventListener('play', () => {
+      for (const other of videos) {
+        if (other !== video) other.pause();
+      }
+    });
+  }
+</script>
+</body>
+</html>

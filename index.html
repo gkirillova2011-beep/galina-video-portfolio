@@ -28,7 +28,7 @@
   .masthead { display: grid; place-items: center; width: min(100%, 326px); margin-inline: auto; text-align: center; font-size: clamp(.86rem, 2.6vw, 1rem); letter-spacing: .085em; }
   .top, .closing { border-block: 1px solid var(--rule); padding: 12px 0; }
   .top { margin-bottom: 20px; }
-  .spread { display: grid; grid-template-columns: var(--media) minmax(0, 1fr) var(--media); grid-template-areas: "intro intro lead" "side services services" "portrait about last"; gap: 20px clamp(14px, 3vw, 33px); align-items: start; --media: clamp(172px, 22vw, 220px); }
+  .spread { display: grid; grid-template-columns: var(--media) minmax(0, 1fr) var(--media); grid-template-areas: "intro intro lead" "side services services" "portrait about last" "fourth . ."; gap: 20px clamp(14px, 3vw, 33px); align-items: start; --media: clamp(172px, 22vw, 220px); }
   .intro { grid-area: intro; text-align: center; padding-top: clamp(8px, 2vw, 23px); }
   h1 { font-size: clamp(2.05rem, 5vw, 3.85rem); }
   h1 span { display: block; }
@@ -48,7 +48,8 @@
   figcaption { margin-top: 7px; text-align: center; font-size: .9rem; font-weight: 600; letter-spacing: -.01em; }
   .lead { grid-area: lead; }
   .side { grid-area: side; }
-  .last { grid-area: last; }
+  .last { grid-area: last; }.fourth { grid-area: fourth; }
+  
   .services { grid-area: services; align-self: start; padding-top: 24px; text-align: center; }
   .services ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 18px; padding: 0; margin: 13px 0 0; list-style: none; text-align: left; }
   .services li { padding: 9px 0; border-top: 1px solid var(--rule); }
@@ -68,7 +69,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .shapes > * { animation: none; } }
   @media (max-width: 720px) {
-    .spread { --media: min(calc((100% - 14px) / 2), 200px); grid-template-columns: repeat(2, var(--media)); justify-content: space-between; grid-template-areas: "intro intro" "side lead" "services services" "portrait about" ". last"; gap: 17px 14px; }
+    .spread { --media: min(calc((100% - 14px) / 2), 200px); grid-template-columns: repeat(2, var(--media)); justify-content: space-between; grid-template-areas: "intro intro" "side lead" "services services" "portrait about" "fourth last"; gap: 17px 14px; }
     .intro { padding: 0; }
     .services { padding-top: 0; }
     .services ul { gap: 0 12px; }
@@ -135,6 +136,9 @@
     <figure class="work last">
       <video class="media" controls playsinline preload="metadata" poster="assets/work-3.jpg" src="assets/work-3.mp4" aria-labelledby="work-three"></video>
       <figcaption id="work-three">Пост, который дочитывают</figcaption>
+    </figure>    <figure class="work fourth">
+      <video class="media" controls playsinline preload="metadata" poster="assets/work-4.png" src="assets/work-4.mp4" aria-labelledby="work-four"></video>
+      <figcaption id="work-four">Работа на будущее</figcaption>
     </figure>
     <img class="media portrait" src="assets/portrait.png" alt="Галина Кириллова" width="162" height="162">
     <section class="about" aria-labelledby="about-title">
